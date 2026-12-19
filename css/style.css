@@ -374,6 +374,69 @@ img {
   color: var(--muted);
 }
 
+/* ===== CAD crosshair ===== */
+/* Hide the normal cursor only for a real mouse, inside the plan */
+@media (hover: hover) and (pointer: fine) {
+  .plan-frame,
+  .plan-frame a {
+    cursor: none;
+  }
+}
+
+.cross,
+.pickbox,
+.coord {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;   /* never blocks clicks on the rooms */
+  opacity: 0;
+}
+
+/* Thin lines that run across the whole frame */
+.cross {
+  background: var(--ink);
+}
+
+.cross-x {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.cross-y {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+/* Small square in the middle, like the CAD pickbox */
+.pickbox {
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  transform: translate(-50%, -50%);
+}
+
+/* x / y readout next to the cursor */
+.coord {
+  padding: 1px 5px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: opacity 0.2s;
+}
+
+/* Shown while the mouse is inside the frame (class added in JS) */
+.plan-frame.is-cad .cross {
+  opacity: 0.25;
+}
+
+.plan-frame.is-cad .pickbox,
+.plan-frame.is-cad .coord {
+  opacity: 1;
+}
+
 /* ===== Page-number row ===== */
 .sheet-foot {
   display: grid;

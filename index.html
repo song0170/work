@@ -65,7 +65,7 @@
           </div>
 
           <!-- Floor plan: each room is a project link -->
-          <div class="plan-frame">
+          <div class="plan-frame" id="planFrame">
             <div class="plan-caption mono">
               <span>A-001 · Plan of work</span>
               <span>1 : 100</span>
@@ -173,6 +173,12 @@
               <!-- Thumbnail card, filled in by js/main.js -->
               <div class="thumb" id="thumb" aria-hidden="true"></div>
             </div>
+
+            <!-- CAD crosshair: two lines, a pickbox and a coordinate readout -->
+            <div class="cross cross-x" id="crossX" aria-hidden="true"></div>
+            <div class="cross cross-y" id="crossY" aria-hidden="true"></div>
+            <div class="pickbox" id="pickbox" aria-hidden="true"></div>
+            <span class="coord mono" id="coord" aria-hidden="true">x 0 · y 0</span>
           </div>
         </div>
 

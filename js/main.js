@@ -49,3 +49,38 @@ rooms.forEach(function (room) {
   room.addEventListener("focus", function () { showThumb(room); });
   room.addEventListener("blur", hideThumb);
 });
+
+
+// ===== CAD crosshair inside the plan frame =====
+
+const frame = document.getElementById("planFrame");
+const crossX = document.getElementById("crossX");
+const crossY = document.getElementById("crossY");
+const pickbox = document.getElementById("pickbox");
+const coord = document.getElementById("coord");
+
+frame.addEventListener("pointermove", function (event) {
+  // Mouse only: touch screens keep their normal behaviour
+  if (event.pointerType !== "mouse") return;
+
+  // Position of the mouse inside the frame
+  const box = frame.getBoundingClientRect();
+  const x = Math.round(event.clientX - box.left);
+  const y = Math.round(event.clientY - box.top);
+
+  frame.classList.add("is-cad");
+
+  crossX.style.top = y + "px";
+  crossY.style.left = x + "px";
+
+  pickbox.style.left = x + "px";
+  pickbox.style.top = y + "px";
+
+  coord.textContent = "x " + x + " · y " + y;
+  coord.style.left = x + 14 + "px";
+  coord.style.top = y + 14 + "px";
+});
+
+frame.addEventListener("pointerleave", function () {
+  frame.classList.remove("is-cad");
+});
