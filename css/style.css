@@ -1,27 +1,24 @@
 /* ===== Design tokens ===== */
 :root {
-  /* Colours (from the Ottaway design system) */
-  --charcoal: #1F2328;
-  --concrete: #2A2E33;
-  --paper: #EDEFF0;
-  --line: #C6CDD1;         /* drawing-grid lines */
-  --text: #1F2328;
-  --text-muted: #4A4F55;   /* 7:1 on paper */
+  color-scheme: light only;
+
+  /* Cool zen palette */
+  --paper: #E8ECEE;    /* page background */
+  --sheet: #F1F3F4;    /* raised surfaces */
+  --ink: #1C2126;      /* main text, strong lines */
+  --muted: #68737C;    /* secondary text */
+  --line: #9FA9B0;     /* content dividers */
+  --accent: #5E7A8C;   /* cool slate, used very little */
 
   /* Type */
-  --font: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Spacing scale (8px grid, like a drawing grid) */
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 48px;
-  --space-5: 96px;
-
-  --max-width: 1120px;
+  --max-width: 1280px;
 }
 
-/* ===== Reset ===== */
+/* ===== Base ===== */
 *,
 *::before,
 *::after {
@@ -30,11 +27,28 @@
 
 body {
   margin: 0;
-  font-family: var(--font);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text);
+  font: 15px/1.6 var(--font-body);
+  color: var(--ink);
   background-color: var(--paper);
+
+  /* Drawing grid: strong line every 96px, faint line every 24px */
+  background-image:
+    linear-gradient(to right, rgba(28, 33, 38, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 33, 38, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(28, 33, 38, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 33, 38, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-attachment: fixed;   /* grid stays still while content scrolls */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
 }
 
 img {
@@ -42,145 +56,369 @@ img {
   display: block;
 }
 
-a {
-  color: inherit;
+/* Shared helpers */
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
 }
 
-/* Visible focus ring for keyboard users */
-a:focus-visible {
-  outline: 2px solid var(--charcoal);
-  outline-offset: 4px;
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
 /* ===== Skip link ===== */
 .skip-link {
   position: absolute;
-  left: var(--space-2);
+  left: 16px;
   top: -100px;
-  padding: var(--space-1) var(--space-2);
-  background: var(--charcoal);
-  color: #fff;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .skip-link:focus {
-  top: var(--space-2);
+  top: 16px;
 }
 
 /* ===== Header ===== */
 .site-header {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: var(--space-3) var(--space-2);
-  display: flex;
-  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+  /* Slightly see-through so the grid shows behind it */
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* logo | menu centred | status */
   align-items: center;
-  border-bottom: 1px solid var(--line);   /* like a title-block line on a drawing */
+  min-height: 56px;
 }
 
 .logo {
-  font-weight: 600;
-  text-decoration: none;
+  font-weight: 500;
 }
 
-.nav-list {
+.site-header nav {
   display: flex;
-  gap: var(--space-3);
+  gap: 28px;
+}
+
+.site-header nav a {
+  color: var(--muted);
+}
+
+.site-header nav a:hover {
+  color: var(--ink);
+}
+
+.status {
+  justify-self: end;
+  color: var(--muted);
+}
+
+.status i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;            /* round dot */
+  background: #22C55E;           /* bright "available" green */
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  vertical-align: 1px;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* Slow, gentle pulse so it reads as "live" */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+  50%      { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.05); }
+}
+
+/* ===== Split title (words pushed to both edges) ===== */
+.split {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
-.nav-list a {
-  text-decoration: none;
-  color: var(--text-muted);
+.split-lg {
+  font-size: clamp(38px, 7.4vw, 104px);
 }
 
-.nav-list a:hover {
-  color: var(--text);
-}
-
-/* ===== Footer ===== */
-.site-footer {
-  max-width: var(--max-width);
-  margin: var(--space-5) auto 0;
-  padding: var(--space-3) var(--space-2);
-  border-top: 1px solid var(--line);
-  color: var(--text-muted);
-  font-size: 0.875rem;
+.split-md {
+  font-size: clamp(28px, 3.8vw, 52px);
 }
 
 /* ===== Hero ===== */
 .hero {
-  /* Faint drawing grid: thin lines every 24px, stronger every 96px */
-  background-image:
-    linear-gradient(to right, rgba(31, 35, 40, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 35, 40, 0.08) 1px, transparent 1px),
-    linear-gradient(to right, rgba(31, 35, 40, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 35, 40, 0.04) 1px, transparent 1px);
-  background-size:
-    96px 96px,
-    96px 96px,
-    24px 24px,
-    24px 24px;
-  border-bottom: 1px solid var(--line);
+  padding-top: 88px;
 }
 
-.hero-inner {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-2);
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;          /* phone: one column */
+  gap: 64px;
+  align-items: end;
+  margin-top: 88px;
+  padding-bottom: 72px;
 }
 
-/* Sheet number label, like the title block on a drawing */
-.sheet-label {
-  margin: 0 0 var(--space-3);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+.say {
+  max-width: 22ch;
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.35;
 }
 
-.hero-title {
-  max-width: 18ch;               /* keeps lines short and readable */
-  margin: 0 0 var(--space-3);
-  font-size: clamp(2rem, 5vw, 3.5rem);   /* scales between phone and desktop */
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+.say s {
+  color: var(--muted);
+  text-decoration-thickness: 1px;
 }
 
-.hero-intro {
-  max-width: 52ch;
-  margin: 0 0 var(--space-4);
-  font-size: 1.125rem;
-  color: var(--text-muted);
+.intro {
+  max-width: 44ch;
+  margin: 0 0 28px;
+  color: var(--muted);
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
+/* Label / value list in two columns */
+.meta {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  row-gap: 6px;
+  margin: 0 0 32px;
 }
 
-/* ===== Buttons and links ===== */
-.button {
+.meta dt {
+  color: var(--muted);
+}
+
+.meta dd {
+  margin: 0;
+}
+
+/* Outline button, fills in on hover */
+.btn {
   display: inline-block;
-  padding: 14px var(--space-3);  /* 48px tall: comfortable touch target */
-  background: var(--charcoal);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 8px;
+  padding: 13px 22px;               /* about 48px tall */
+  border: 1px solid var(--ink);
+  font-size: 14px;
+  transition: background 0.6s, color 0.6s;
 }
 
-.button:hover {
-  background: var(--concrete);
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.text-link {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* ===== Floor plan ===== */
+.plan-frame {
+  position: relative;
+  padding: 40px 28px 28px;
+  border: 1px solid var(--line);
+}
+
+.plan-caption {
+  position: absolute;
+  top: 12px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.plan {
+  position: relative;
+}
+
+/* Tracing paper: see-through so the grid shows behind it */
+.trace {
+  position: relative;
+  padding: 5% 5% 3%;
+  color: var(--ink);
+  background: rgba(250, 252, 253, 0.55);
+  backdrop-filter: blur(1px);
+  border: 1px solid rgba(22, 22, 22, 0.06);
+  box-shadow: 0 12px 28px -18px rgba(20, 40, 60, 0.25);
+}
+
+/* One straight strip of tape at the top */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 20px;
+  background: rgba(205, 214, 220, 0.75);
+}
+
+.trace svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Small mono text inside the drawing */
+.plan .lbl text {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+}
+
+.plan .lbl .t {
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+}
+
+/* Each room is a link */
+.room .fl {
+  fill: transparent;
+  stroke: none;
+  transition: fill 0.5s;
+}
+
+.room .mk {
+  fill: var(--sheet);
+  stroke: currentColor;
+  stroke-width: 0.8;
+  transition: fill 0.2s;
+}
+
+.room .n {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.room:focus {
+  outline: none;
+}
+
+/* Hover or keyboard focus: tint the floor, fill the number tag */
+.room:hover .fl,
+.room:focus-visible .fl {
+  fill: rgba(28, 33, 38, 0.08);
+}
+
+.room:hover .mk,
+.room:focus-visible .mk {
+  fill: var(--ink);
+}
+
+.room:hover .n,
+.room:focus-visible .n {
+  fill: var(--sheet);
+}
+
+/* Thumbnail that appears over the hovered room */
+.thumb {
+  position: absolute;
+  z-index: 3;
+  width: 190px;
+  padding: 8px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.thumb.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.thumb-img {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  background: #232323;
+  color: #9A9A97;
+}
+
+.thumb-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 2px 2px;
+  font-size: 12px;
+}
+
+.thumb p span {
+  color: var(--muted);
+}
+
+/* ===== Page-number row ===== */
+.sheet-foot {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink);  /* darkest line = end of section */
+  color: var(--muted);
+}
+
+.sheet-foot span:last-child {
+  text-align: right;
+}
+
+/* ===== Footer (finished in step 6) ===== */
+.site-footer {
+  padding: 40px 0;
+  color: var(--muted);
+}
+
+/* ===== Larger screens ===== */
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1.15fr;  /* text | plan */
+    gap: 80px;
+  }
+}
+
+/* ===== Phone ===== */
+@media (max-width: 700px) {
+  .header-inner {
+    grid-template-columns: 1fr auto;   /* hide the centre menu */
+  }
+
+  .site-header nav {
+    display: none;
+  }
+}
+
+/* Turn off motion for people who ask for less */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
