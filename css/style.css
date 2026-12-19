@@ -1,0 +1,186 @@
+/* ===== Design tokens ===== */
+:root {
+  /* Colours (from the Ottaway design system) */
+  --charcoal: #1F2328;
+  --concrete: #2A2E33;
+  --paper: #EDEFF0;
+  --line: #C6CDD1;         /* drawing-grid lines */
+  --text: #1F2328;
+  --text-muted: #4A4F55;   /* 7:1 on paper */
+
+  /* Type */
+  --font: "Inter", system-ui, sans-serif;
+
+  /* Spacing scale (8px grid, like a drawing grid) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 48px;
+  --space-5: 96px;
+
+  --max-width: 1120px;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--paper);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* Visible focus ring for keyboard users */
+a:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 4px;
+}
+
+/* ===== Skip link ===== */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  padding: var(--space-1) var(--space-2);
+  background: var(--charcoal);
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* ===== Header ===== */
+.site-header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);   /* like a title-block line on a drawing */
+}
+
+.logo {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.nav-list a:hover {
+  color: var(--text);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  max-width: var(--max-width);
+  margin: var(--space-5) auto 0;
+  padding: var(--space-3) var(--space-2);
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* ===== Hero ===== */
+.hero {
+  /* Faint drawing grid: thin lines every 24px, stronger every 96px */
+  background-image:
+    linear-gradient(to right, rgba(31, 35, 40, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 35, 40, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 35, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 35, 40, 0.04) 1px, transparent 1px);
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-2);
+}
+
+/* Sheet number label, like the title block on a drawing */
+.sheet-label {
+  margin: 0 0 var(--space-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-title {
+  max-width: 18ch;               /* keeps lines short and readable */
+  margin: 0 0 var(--space-3);
+  font-size: clamp(2rem, 5vw, 3.5rem);   /* scales between phone and desktop */
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero-intro {
+  max-width: 52ch;
+  margin: 0 0 var(--space-4);
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ===== Buttons and links ===== */
+.button {
+  display: inline-block;
+  padding: 14px var(--space-3);  /* 48px tall: comfortable touch target */
+  background: var(--charcoal);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.button:hover {
+  background: var(--concrete);
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
